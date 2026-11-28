@@ -147,7 +147,7 @@ public class TypeManager : MonoBehaviour, IStateable
 		{
 			learningWord.speed += timeToType;
 			ScoreManager.instance.SetScoredWordDifficulty(learningWord.difficulty);
-			ScoreManager.instance.TypeWord();
+			ScoreManager.instance.TypeWord(timeToType, learningWord.value);
 			WordManager.instance.TypedWord(learningWord);
 			FishManager.instance.CatchFish();
 			TypeUI.instance.DisplayPoints();

@@ -340,7 +340,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: BEST TIME WORD
+  m_text: FASTEST WORD
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 318d82e56d73e3046af91d88a1d86ae6, type: 2}
   m_sharedMaterial: {fileID: -123330543766308888, guid: 318d82e56d73e3046af91d88a1d86ae6, type: 2}
@@ -2105,7 +2105,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1072696979441937938, guid: f491d3aabf5de8b459bbc3b4e4d661a6, type: 3}
       propertyPath: m_Alpha
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3104117588660549226, guid: f491d3aabf5de8b459bbc3b4e4d661a6, type: 3}
       propertyPath: m_AnchorMax.y
@@ -2780,7 +2780,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScoreUI
   activeGameStates: 000000000100000002000000030000000400000005000000
   _scoreTF: {fileID: 2043511030}
+  _scoreEndTF: {fileID: 568270635}
+  _accuracyTF: {fileID: 1977999018}
+  _bestTimeTF: {fileID: 1831250652}
+  _fastestWordTF: {fileID: 1255481584}
   _fishCaughtTF: {fileID: 877997536}
+  _fishEndCaughtTF: {fileID: 474632350}
 --- !u!225 &1365685508
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -4739,7 +4744,7 @@ GameObject:
   - component: {fileID: 1984880318}
   - component: {fileID: 1984880319}
   m_Layer: 0
-  m_Name: Best Time Word Stat
+  m_Name: FASTEST WORD STAT
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6277,7 +6282,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4516982908575557367, guid: e7de186fb92fdc44f893880497fc298f, type: 3}
       propertyPath: sessionTimeSeconds
-      value: 180
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 5996777778297091736, guid: e7de186fb92fdc44f893880497fc298f, type: 3}
       propertyPath: m_LocalPosition.x

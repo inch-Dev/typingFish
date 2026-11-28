@@ -14,19 +14,42 @@ public class ScoreManager : MonoBehaviour
     {
         _accuracy = (float)_fishCaught /(float) _wordsAttempted;
         Debug.Log($"Accuracy:{_accuracy}");
+        ScoreUI.instance.DisplayAccuracy(_accuracy);
     }
     string fastestWord;
-    float fastestTime;
+
+    bool UpdateFastestTime(float typeTime)
+    {
+        if (fastestTime >= typeTime)
+        {
+            fastestTime = typeTime;
+            ScoreUI.instance.DisplayBestTime(fastestTime);
+            return true;
+        }
+        return false;
+    }
+
+    void UpdateFastestWord(string typeWord)
+    {
+        fastestWord = typeWord;
+        ScoreUI.instance.DisplayFastestWord(fastestWord);
+    }
+
+    float fastestTime = 999;
+
+
 
     public void AttemptWord()
     {
         _wordsAttempted++;
     }
 
-
-    public void TypeWord()
+    
+    public void TypeWord(float typeTime, string typeWord)
     {
         _fishCaught++;
+        if (UpdateFastestTime(typeTime))
+            UpdateFastestWord(typeWord);
         ScoreUI.instance.DisplayFishCaught(_fishCaught);
         UpdateAccuracy();
     }

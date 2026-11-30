@@ -14,6 +14,6 @@ public class SessionUI : UI
 
     public void DisplayTime(float secondsElapsed)
     {
-        sessionTF.text = System.TimeSpan.FromSeconds(secondsElapsed).ToString("mm':'ss");
+        sessionTF.text = "i " + System.TimeSpan.FromSeconds(secondsElapsed).ToString("m':'ss") + " i";
     }
 }

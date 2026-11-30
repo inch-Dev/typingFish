@@ -32,6 +32,7 @@ public class Hook : MonoBehaviour, IStateable
 				isCasting = false;
 				castTimeElapsed = 0f;
 				rb.linearVelocityY = 0f;
+				fishingParticle.Play();
 				ToggleLogic(true);
 				break;
 			case GameState.TYPING:
@@ -56,7 +57,7 @@ public class Hook : MonoBehaviour, IStateable
 	[Header("Visuals")]
 	[SerializeField] Vector3 hookLineOriginPosition;
 	[SerializeField] Vector3 hookLineConnectPositionOffset;
-
+	[SerializeField] ParticleSystem fishingParticle;
 
 	bool isCasting = false;
 	bool wasCasting = false;

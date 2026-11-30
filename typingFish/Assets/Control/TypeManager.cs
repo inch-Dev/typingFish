@@ -47,7 +47,7 @@ public class TypeManager : MonoBehaviour, IStateable
 
 	public void SetLearningWord(Word newWord)
 	{
-		Debug.Log($"Learning:{newWord.value}");
+		//Debug.Log($"Learning:{newWord.value}");
 		learningWord = newWord;
 		SetLearningWordValue(newWord.value);
         typeInput = "";

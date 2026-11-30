@@ -13,7 +13,7 @@ public class ScoreManager : MonoBehaviour
     void UpdateAccuracy()
     {
         _accuracy = (float)_fishCaught /(float) _wordsAttempted;
-        Debug.Log($"Accuracy:{_accuracy}");
+        //Debug.Log($"Accuracy:{_accuracy}");
         ScoreUI.instance.DisplayAccuracy(_accuracy);
     }
     string fastestWord;

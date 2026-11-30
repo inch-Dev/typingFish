@@ -42,7 +42,7 @@ public class WordManager : MonoBehaviour, IStateable
 
     public void SetLearningDifficulty(WordDifficulty newDifficulty)
     {
-        Debug.Log($"Setting difficulty to {newDifficulty}");
+        //Debug.Log($"Setting difficulty to {newDifficulty}");
         learningDifficulty = newDifficulty; 
     }
 

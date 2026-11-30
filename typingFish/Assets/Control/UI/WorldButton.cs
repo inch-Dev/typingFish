@@ -7,7 +7,6 @@ public class WorldButton : MonoBehaviour
 	{
 		if(collision.gameObject.CompareTag("Player"))
 		{
-			Debug.Log("Doing something");
 			switch (badButtonFunctionNum)
 			{
 				case 0:
@@ -31,7 +30,7 @@ public class WorldButton : MonoBehaviour
 		if (GameManager.instance != null)
 		{
 			GameManager.instance.SetState(GameState.CASTING);
-			Debug.Log("Setting start");
+			//Debug.Log("Setting start");
 		}
 	}
 }

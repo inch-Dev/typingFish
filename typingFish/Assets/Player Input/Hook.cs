@@ -16,7 +16,7 @@ public class Hook : MonoBehaviour, IStateable
 			case GameState.CASTING:
                 animator.SetTrigger("isIdle");
                 Toggle(true);
-				isMoving = true;
+				ToggleLogic(true);
 
 				if(!wasCasting)
                     MoveToCastPosition();
@@ -31,6 +31,7 @@ public class Hook : MonoBehaviour, IStateable
                 isMoving = true;
 				isCasting = false;
 				castTimeElapsed = 0f;
+				rb.linearVelocityY = 0f;
 				ToggleLogic(true);
 				break;
 			case GameState.TYPING:
@@ -101,6 +102,7 @@ public class Hook : MonoBehaviour, IStateable
 
     private void FixedUpdate()
 	{
+		Debug.Log($"Is casting {isCasting}...is moving {isMoving}");
 		if(isCasting)
 		{
 			castTimeElapsed += Time.fixedDeltaTime;
@@ -115,7 +117,7 @@ public class Hook : MonoBehaviour, IStateable
 
 		if(isMoving)
 		{
-			if(Input.GetKey(KeyCode.F))
+            if (Input.GetKey(KeyCode.F))
 			{
 				Move(-horizontalMoveSpeed);
 			}
@@ -131,6 +133,9 @@ public class Hook : MonoBehaviour, IStateable
 			}
 			else if (rb.transform.position.x > horizontalRangeClamp.y)
 				rb.transform.position = new Vector2(horizontalRangeClamp.y, rb.transform.position.y);
+
+
+
 			if (isCasting)
 				CastMove();
 		}
@@ -139,8 +144,6 @@ public class Hook : MonoBehaviour, IStateable
     void Move(float moveSpeed)
     {
 		rb.AddForce(new Vector2(moveSpeed, 0f));
-		Debug.Log("Moving");
-		//transform.position += new Vector3(moveSpeed, 0f, 0f);
 	}
 	void Toggle(bool isOn)
 	{
@@ -162,8 +165,9 @@ public class Hook : MonoBehaviour, IStateable
 
 	void CastMove()
 	{
-		transform.position = new Vector3(transform.position.x, transform.position.y + (castingSpeed * Time.fixedDeltaTime), 0f);
-	}
+		rb.AddForceY(castingSpeed);
+        Debug.Log($"Cast moving....adding force {castingSpeed}...velocity is {rb.linearVelocityY}");
+    }
 
 	public void Catch()
 	{

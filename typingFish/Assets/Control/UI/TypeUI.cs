@@ -50,7 +50,7 @@ public class TypeUI : UI, IStateable
         //Debug.Log("DisplayingTimer...");
         timeSlider.maxValue = TypeManager.instance.GetTypeTimer();
         timeSlider.value = TypeManager.instance.GetTimeToType();
-        Debug.Log($"Displaying timer:{timeSlider.value}");
+        //Debug.Log($"Displaying timer:{timeSlider.value}");
 
         //Debug.Log("Timer Values...Max:{timeSlider.maxValue}, Value:{timeSlider.value}");
     }
@@ -58,7 +58,7 @@ public class TypeUI : UI, IStateable
     public void DisplayWord(string wordToDisplay)
     {
         wordTF.text = wordToDisplay;
-        Debug.Log($"Setting ui to {wordTF.text}");
+        //Debug.Log($"Setting ui to {wordTF.text}");
     }
 
 	public void DisplayKeystrokes()
@@ -69,7 +69,7 @@ public class TypeUI : UI, IStateable
         string typedInput = TypeManager.instance.GetTypeInput();
 		char[] typedInputArray = typedInput.ToCharArray();
 
-        Debug.Log($"Typed input:{typedInput}");
+        //Debug.Log($"Typed input:{typedInput}");
 
         if (typedInput.Length > TypeManager.instance.GetLearningWordValue().Length)
             return;
